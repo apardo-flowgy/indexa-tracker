@@ -1,0 +1,11 @@
+[Unit]
+Description=Actualiza indexa-tracker dos veces al día
+
+[Timer]
+OnCalendar=*-*-* 10:00:00
+OnCalendar=*-*-* 20:00:00
+# Si el equipo estaba apagado a esa hora, se ejecuta al volver a encenderlo.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

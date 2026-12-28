@@ -1,0 +1,7 @@
+[Unit]
+Description=Descarga los datos de Indexa y publica indexa-tracker
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/indexa-tracker/scripts/publish-data.sh
+TimeoutStartSec=10min

@@ -1,7 +1,6 @@
 node_modules/
 dist/
-public/data/*.csv
-!public/data/clients_history.csv
+public/data/*.tmp
 .env
 .env.local
 *.local

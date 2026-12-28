@@ -32,6 +32,22 @@ Este comando descarga y sobrescribe los CSV usados por la app en `public/data`:
 
 - `indexa_stats_volume.csv`
 - `indexa_stats_revenue.csv`
+- `indexa_stats_mutual.csv`
+- `clients_history.csv` (añade el dato del día; no se puede recuperar a posteriori)
+
+## Publicación automática
+
+Indexa responde HTTP 403 a los servidores de GitHub Actions, así que la descarga
+se hace desde un equipo local con `scripts/publish-data.sh`, que sube los datos a
+`main`. Ese push lanza el workflow que compila y publica la web.
+
+El script se programa con systemd (`scripts/systemd/`), dos veces al día, desde
+una copia del repo en `~/.local/share/indexa-tracker`:
+
+```bash
+systemctl --user list-timers indexa-tracker.timer
+journalctl --user -u indexa-tracker.service -n 30
+```
 
 ## Build estatico
 
